@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern Portfolio</title>
+    
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Variabel Warna CSS untuk kemudahan edit */
+        :root {
+            --bg-color: #05161A; /* Warna hijau gelap kebiruan modern */
+            --text-color: #ffffff;
+            --main-color: #00eeff; /* Cyan/Neon */
+            --second-bg-color: #0A262E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden; /* Mencegah scroll horizontal */
+        }
+
+        /* HEADER & NAVBAR (Glassmorphism Effect) */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 10%;
+            background: rgba(5, 22, 26, 0.8); /* Transparan */
+            backdrop-filter: blur(10px); /* Efek blur kaca */
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 238, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 28px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 700;
+            cursor: default;
+            opacity: 0;
+            animation: slideRight 1s ease forwards;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--main-color);
+        }
+
+        .navbar {
+            display: flex;
+            gap: 35px;
+        }
+
+        .navbar a {
+            font-size: 16px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            opacity: 0;
+            animation: slideTop 0.5s ease forwards;
+            animation-delay: calc(0.1s * var(--i));
+            position: relative;
+        }
+
+        /* Garis bawah animasi saat hover di navbar */
+        .navbar a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--main-color);
+            left: 0;
+            bottom: -5px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover::after,
+        .navbar a.active::after {
+            width: 100%;
+        }
+
+        .navbar a:hover,
+        .navbar a.active {
+            color: var(--main-color);
+        }
+
+        /* HOME SECTION */
+        .home {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 100px 10% 0;
+        }
+
+        .home-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .home-content h3 {
+            font-size: 32px;
+            font-weight: 700;
+            opacity: 0;
+            animation: slideBottom 1s ease forwards;
+            animation-delay: 0.7s;
+        }
+
+        .home-content h3:nth-of-type(2) {
+            margin-bottom: 30px;
+            animation: slideTop 1s ease forwards;
+            animation-delay: 0.7s;
+            font-size: 28px;
+        }
+
+        .home-content h3 span {
+            color: var(--main-color);
+        }
+
+        .home-content h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin: -3px 0;
+            line-height: 1.2;
+            opacity: 0;
+            animation: slideRight 1s ease forwards;
+            animation-delay: 1s;
+        }
+
+        .home-content h1 span {
+            /* Text gradient untuk nama */
+            background: linear-gradient(to right, var(--text-color), var(--main-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Ikon Sosial Media */
+        .social-media {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .social-media a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: transparent;
+            border: 2px solid var(--main-color);
+            border-radius: 50%;
+            font-size: 22px;
+            color: var(--main-color);
+            text-decoration: none;
+            transition: 0.3s ease;
+            opacity: 0;
+            animation: slideLeft 1s ease forwards;
+            animation-delay: calc(0.2s * var(--i));
+        }
+
+        .social-media a:hover {
+            background-color: var(--main-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px var(--main-color);
+            transform: translateY(-5px);
+        }
+
+        /* Tombol Modern */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--main-color);
+            border-radius: 40px;
+            box-shadow: 0 0 15px rgba(0, 238, 255, 0.4);
+            font-size: 16px;
+            color: var(--bg-color);
+            letter-spacing: 1px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s ease;
+            opacity: 0;
+            animation: slideTop 1s ease forwards;
+            animation-delay: 1s;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--main-color);
+            border: 2px solid var(--main-color);
+            box-shadow: 0 0 30px var(--main-color), 0 0 10px var(--main-color) inset;
+        }
+
+        /* Gambar dengan Glow Effect di belakangnya */
+        .home-img {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Lingkaran cahaya di belakang gambar */
+        .home-img::before {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: var(--main-color);
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            z-index: 0;
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        .home-img img {
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+            z-index: 1;
+            /* Filter bayangan pada gambar PNG transparan */
+            filter: drop-shadow(0 0 20px rgba(0,0,0,0.5));
+            opacity: 0;
+            animation: zoomIn 1s ease forwards, floatImg 4s ease-in-out infinite;
+            animation-delay: 1.2s;
+        }
+
+        /* GLOBAL SECTION STYLES */
+        section {
+            min-height: 100vh;
+            padding: 100px 10% 20px;
+        }
+
+        .heading {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 50px;
+        }
+
+        .heading span {
+            color: var(--main-color);
+        }
+
+        /* ABOUT SECTION */
+        .about {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            background: var(--second-bg-color);
+        }
+
+        .about-img img {
+            width: 35vw;
+            max-width: 400px;
+            border-radius: 50%;
+            border: 5px solid var(--main-color);
+            box-shadow: 0 0 20px var(--main-color);
+        }
+
+        .about-content h2 {
+            text-align: left;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .about-content h3 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .about-content p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* SKILLS SECTION */
+        .skills {
+            background: var(--bg-color);
+        }
+
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .skill-box {
+            background: var(--second-bg-color);
+            padding: 30px 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: 0.3s ease;
+            width: 250px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .skill-box:hover {
+            border-color: var(--main-color);
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px var(--main-color);
+        }
+
+        .skill-box i {
+            font-size: 60px;
+            color: var(--main-color);
+            margin-bottom: 15px;
+        }
+
+        .skill-box h3 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        /* CONTACT SECTION */
+        .contact {
+            background: var(--second-bg-color);
+        }
+
+        .contact form {
+            max-width: 700px;
+            margin: 10px auto;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .contact form .input-box {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .contact form .input-box input,
+        .contact form textarea {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            color: var(--text-color);
+            background: var(--bg-color);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: none;
+            outline: none;
+        }
+
+        .contact form .input-box input {
+            width: 49%;
+        }
+
+        .contact form textarea {
+            resize: none;
+            height: 200px;
+        }
+
+        .contact form .btn {
+            margin-top: 10px;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* KEYFRAMES ANIMASI */
+        @keyframes slideRight {
+            0% { transform: translateX(-100px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideLeft {
+            0% { transform: translateX(100px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideTop {
+            0% { transform: translateY(100px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideBottom {
+            0% { transform: translateY(-100px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes floatImg {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); opacity: 0.2; }
+            50% { transform: scale(1.1); opacity: 0.4; }
+            100% { transform: scale(1); opacity: 0.2; }
+        }
+
+        /* RESPONSIVE DESIGN (MOBILE & TABLET) */
+        @media (max-width: 991px) {
+            .header { padding: 20px 5%; }
+            .home { padding: 100px 5% 0; }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding: 15px 5%;
+                gap: 15px;
+            }
+            .navbar {
+                gap: 15px;
+            }
+            .navbar a {
+                margin-left: 0;
+                font-size: 14px;
+            }
+            .home {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                padding-top: 150px;
+                gap: 50px;
+            }
+            .home-content h1 {
+                font-size: 40px;
+            }
+            .home-content h3 {
+                font-size: 24px;
+            }
+            .home-content h3:nth-of-type(2) {
+                font-size: 20px;
+            }
+            .social-media {
+                justify-content: center;
+            }
+            .home-img::before {
+                width: 250px;
+                height: 250px;
+            }
+            .about {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .about-content h2 {
+                text-align: center;
+            }
+            .about-img img {
+                width: 70vw;
+            }
+            .contact form .input-box input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="header">
+        <a href="#" class="logo">Port<span>folio.</span></a>
+
+        <nav class="navbar">
+            <a href="#home" class="active" style="--i: 1">Home</a>
+            <a href="#about" style="--i: 2">About</a>
+            <a href="#skills" style="--i: 3">Skills</a>
+            <a href="#contact" style="--i: 4">Contact</a>
+        </nav>
+    </header>
+
+    <section class="home" id="home">
+        <div class="home-content">
+            <h3>Hello, It's me</h3>
+            <!-- Typo diperbaiki -->
+            <h1>Justin Bieber <span>Ginting</span></h1>
+            <h3>And I'm a <span class="multiple-text"></span></h3>
+            
+            <div class="social-media">
+                <a href="#" style="--i: 5"><i class="bx bxl-facebook"></i></a>
+                <a href="#" style="--i: 6"><i class="bx bxl-instagram"></i></a>
+                <a href="#" style="--i: 7"><i class="bx bxl-twitter"></i></a>
+                <a href="#" style="--i: 8"><i class="bx bxl-linkedin"></i></a> <!-- Mengganti meta ke linkedin yg lebih umum untuk dev -->
+            </div>
+            
+            <!-- Typo diperbaiki -->
+            <a href="#" class="btn" style="--i: 9">Download CV</a>
+        </div>
+
+        <div class="home-img" style="--i: 10">
+            <!-- Path gambar asli Anda dipertahankan -->
+            <img src="gambar/justin-removebg-preview.png" alt="Profile Image" onerror="this.src='https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=600&h=600'" />
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+        <div class="about-img">
+            <img src="gambar/justin-removebg-preview.png" alt="About Image" onerror="this.src='https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=600&h=600'" />
+        </div>
+        <div class="about-content">
+            <h2 class="heading">About <span>Me</span></h2>
+            <h3>Frontend Developer</h3>
+            <p>Saya adalah seorang Web Developer yang antusias dalam membangun antarmuka web yang interaktif dan responsif. Memiliki pemahaman kuat terkait HTML, CSS, JavaScript, dan teknologi modern lainnya. Saya selalu bersemangat untuk memecahkan masalah dan terus belajar hal baru guna meningkatkan kualitas karya web yang saya bangun.</p>
+            <a href="#" class="btn">Read More</a>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="skills" id="skills">
+        <h2 class="heading">My <span>Skills</span></h2>
+        <div class="skills-container">
+            <div class="skill-box">
+                <i class='bx bxl-html5'></i>
+                <h3>HTML5</h3>
+            </div>
+            <div class="skill-box">
+                <i class='bx bxl-css3'></i>
+                <h3>CSS3</h3>
+            </div>
+            <div class="skill-box">
+                <i class='bx bxl-javascript'></i>
+                <h3>JavaScript</h3>
+            </div>
+            <div class="skill-box">
+                <i class='bx bxl-react'></i>
+                <h3>React JS</h3>
+            </div>
+            <div class="skill-box">
+                <i class='bx bxl-tailwind-css'></i>
+                <h3>Tailwind CSS</h3>
+            </div>
+            <div class="skill-box">
+                <i class='bx bxl-github'></i>
+                <h3>Git & GitHub</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact" id="contact">
+        <h2 class="heading">Contact <span>Me</span></h2>
+        <form action="#">
+            <div class="input-box">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+            </div>
+            <div class="input-box">
+                <input type="number" placeholder="Mobile Number" required>
+                <input type="text" placeholder="Email Subject" required>
+            </div>
+            <textarea name="" id="" cols="30" rows="10" placeholder="Your Message" required></textarea>
+            <input type="submit" value="Send Message" class="btn">
+        </form>
+    </section>
+
+    <!-- Script Typed.js -->
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script>
+        // Menunggu DOM terload penuh sebelum menjalankan script
+        document.addEventListener('DOMContentLoaded', () => {
+            const typed = new Typed(".multiple-text", {
+                strings: ["Frontend Developer", "UI/UX Designer", "Web Developer"],
+                typeSpeed: 70,
+                backSpeed: 70,
+                backDelay: 1000,
+                loop: true,
+            });
+
+            // Logika Scroll Spy untuk Navbar Active
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.navbar a');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    // Angka 150 untuk mengimbangi tinggi navbar yang fixed di atas
+                    if (scrollY >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
